@@ -97,3 +97,13 @@ chcp 65001
 
 Иначе кириллица в консоли превращается в `?` (см. таблицу типичных ошибок
 в методичке).
+
+## Репозиторий и CI
+
+Проект размещён в публичном репозитории:
+https://github.com/Kiruha-alt/TSISD_LW_2
+
+Workflow `.github/workflows/maven.yml` запускается при push и pull request в
+ветку `main`: устанавливает JDK 17 (Temurin), выполняет `mvn -B clean verify`
+и сохраняет `target/surefire-reports` артефактом `surefire-reports` — в том
+числе при падении тестов, благодаря `if: always()`.
